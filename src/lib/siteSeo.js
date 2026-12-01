@@ -96,6 +96,16 @@ export const routeSeo = {
       "Access your Own Aesthetics dashboard.",
     robots: "noindex,follow",
   },
+  "/refund": {
+    title: "Return & Refund Policy | Own Aesthetics",
+    description:
+      "Review the Own Aesthetics return and refund policy for 12 Days of Christmas purchases.",
+  },
+  "/holiday-terms": {
+    title: "12 Days of Christmas Terms of Service | Own Aesthetics",
+    description:
+      "Review the Terms of Service for 12 Days of Christmas purchases from Own Aesthetics.",
+  },
 };
 
 export function buildCanonicalUrl(pathname = "/") {

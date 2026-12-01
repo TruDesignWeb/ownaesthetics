@@ -112,14 +112,29 @@ export default function Footer() {
         >
           Terms of Service
         </Link>
-        <Link href="/privacy" style={{ color: "white", textDecoration: "none" }}>
+        <Link
+          href="/privacy"
+          style={{ color: "white", textDecoration: "none", marginRight: "15px" }}
+        >
           Privacy Policy
+        </Link>
+        <Link
+          href="/refund"
+          style={{ color: "white", textDecoration: "none", marginRight: "15px" }}
+        >
+          Return &amp; Refund Policy
         </Link>
         <Link
           href="/cancellation"
           style={{ color: "white", textDecoration: "none", marginLeft: "15px" }}
         >
           Cancellation Policy
+        </Link>
+        <Link
+          href="/holiday-terms"
+          style={{ color: "white", textDecoration: "none", marginRight: "15px" }}
+        >
+          12 Days of Christmas Terms of Service
         </Link>
         <div style={{ marginTop: "12px" }}>
           <Link

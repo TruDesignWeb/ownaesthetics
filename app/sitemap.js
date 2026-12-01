@@ -16,6 +16,8 @@ const staticRoutes = [
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/cancellation", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/refund", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/holiday-terms", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap() {
