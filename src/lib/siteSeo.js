@@ -35,6 +35,11 @@ export const routeSeo = {
     description:
       "Explore skincare-focused treatments, Skin Type Solutions, and professional skincare partner offerings at Own Aesthetics.",
   },
+  "/shop": {
+    title: "Holiday Shop | Own Aesthetics",
+    description:
+      "Browse the Own Aesthetics holiday edit of professional skincare and provider-administered treatments.",
+  },
   "/socials": {
     title: "Follow Own Aesthetics | Social Media",
     description:

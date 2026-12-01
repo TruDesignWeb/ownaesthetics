@@ -12,6 +12,7 @@ const staticRoutes = [
   { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
   { path: "/reviews", changeFrequency: "monthly", priority: 0.7 },
   { path: "/skincare", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/shop", changeFrequency: "monthly", priority: 0.6 },
   { path: "/socials", changeFrequency: "monthly", priority: 0.5 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
