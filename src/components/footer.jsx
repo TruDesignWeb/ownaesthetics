@@ -23,16 +23,14 @@ export default function Footer() {
           <p className="[font-size:0.85rem] [line-height:1.5] [opacity:0.85] [max-width:320px] [margin:0_auto_6px]">
             A block West of Jordan Creek Parkway. Located inside “Total Health Experience” in suite 115. Look for the sign right above our door.
           </p>
-          <a
-            href="https://www.google.com/maps/place/Own+Aesthetics+PLC/@41.5868727,-94.9654378,9z/data=!4m10!1m2!2m1!1sown+aesthetics!3m6!1s0x87ec2183bd08ca1d:0x769a96c0fa498807!8m2!3d41.5868727!4d-93.8118733!15sCg5vd24gYWVzdGhldGljc5IBC21lZGljYWxfc3BhqgFLEAEqEiIOb3duIGFlc3RoZXRpY3MoADIfEAEiGxQYyzhi_LQcyRViqag_cSExnuB2n5YyK36nMDISEAIiDm93biBhZXN0aGV0aWNz4AEA!16s%2Fg%2F11mdb849vx?entry=ttu&g_ep=EgoyMDI1MDQyMy4wIKXMDSoASAFQAw%3D%3D"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View Own Aesthetics on Google Maps"
-          >
-            <button type="button" className="[box-shadow:none] [border:none] [margin:10px] [background-image:linear-gradient(to_right,_#bd725b,_#9f6048)] [border-radius:50px] max-[768px]:[margin:8px_5px] max-[768px]:[padding:0.6rem_1.2rem] max-[768px]:[font-size:0.85rem]">
-              Map
-            </button>
-          </a>
+          <iframe
+            title="Map to Own Aesthetics in West Des Moines"
+            src="https://www.google.com/maps?q=7601+Office+Plaza+Dr+N,+Suite+115,+West+Des+Moines,+IA+50266&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="[display:block] [width:min(100%,_360px)] [height:190px] [margin:10px_auto] [border:0] [border-radius:8px]"
+          />
           <p>
             <a
               href="tel:5156721860"
@@ -69,7 +67,8 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="[:where(&)_:where(p)]:[font-size:clamp(0.88rem,_1vw,_0.98rem)]! [:where(&)_:where(p)]:[line-height:1.6]! [:where(&)_:where(a)]:[font-size:clamp(0.88rem,_1vw,_0.98rem)]! [:where(&)_:where(a)]:[line-height:1.6]! [&_h3]:[color:#9e9c8d] [&_h3]:[margin-bottom:20px] [&_h3]:[font-size:1.5rem] [&_h3]:[display:flex] [&_h3]:[align-items:center] [&_h3]:[gap:10px] [&_h3]:[justify-content:center] [&_h3::before]:[content:attr(data-icon)] [&_h3::before]:[font-size:1.1rem] [&_p]:[opacity:0.8] [&_p]:[line-height:1.6] [&_p]:[color:white] [&_p]:[text-decoration:none] [&_p]:[transition:all_0.3s_ease] [&_p]:[font-size:1rem] [&_a]:[opacity:0.8] [&_a]:[line-height:1.6] [&_a]:[color:white] [&_a]:[text-decoration:none] [&_a]:[transition:all_0.3s_ease] [&_a]:[font-size:1rem] [&_a:hover]:[color:#00d4ff] [&_a:hover]:[transform:translateX(5px)] max-[768px]:[&_h3]:[font-size:1.1rem] max-[768px]:[&_h3]:[margin-bottom:15px] max-[768px]:[&_h3::before]:[font-size:1rem] max-[768px]:[&_p]:[font-size:0.9rem] max-[768px]:[&_a]:[font-size:0.9rem]">
+        <div className="[display:flex] [flex-direction:column] [gap:40px] [&_.newsletter-container]:[margin:0_auto]">
+          <div className="[:where(&)_:where(p)]:[font-size:clamp(0.88rem,_1vw,_0.98rem)]! [:where(&)_:where(p)]:[line-height:1.6]! [:where(&)_:where(a)]:[font-size:clamp(0.88rem,_1vw,_0.98rem)]! [:where(&)_:where(a)]:[line-height:1.6]! [&_h3]:[color:#9e9c8d] [&_h3]:[margin-bottom:20px] [&_h3]:[font-size:1.5rem] [&_h3]:[display:flex] [&_h3]:[align-items:center] [&_h3]:[gap:10px] [&_h3]:[justify-content:center] [&_h3::before]:[content:attr(data-icon)] [&_h3::before]:[font-size:1.1rem] [&_p]:[opacity:0.8] [&_p]:[line-height:1.6] [&_p]:[color:white] [&_p]:[text-decoration:none] [&_p]:[transition:all_0.3s_ease] [&_p]:[font-size:1rem] [&_a]:[opacity:0.8] [&_a]:[line-height:1.6] [&_a]:[color:white] [&_a]:[text-decoration:none] [&_a]:[transition:all_0.3s_ease] [&_a]:[font-size:1rem] [&_a:hover]:[color:#00d4ff] [&_a:hover]:[transform:translateX(5px)] max-[768px]:[&_h3]:[font-size:1.1rem] max-[768px]:[&_h3]:[margin-bottom:15px] max-[768px]:[&_h3::before]:[font-size:1rem] max-[768px]:[&_p]:[font-size:0.9rem] max-[768px]:[&_a]:[font-size:0.9rem]">
           <h3>Hours</h3>
           <p>Mon&nbsp;&nbsp;&nbsp;&nbsp;By appt. only</p>
           <p>Tue&nbsp;&nbsp;&nbsp;&nbsp;10:00am – 5:00pm</p>
@@ -85,7 +84,7 @@ export default function Footer() {
           <p><a href="#">Clinical Research</a></p>
           <p><a href="#">Medical Innovation</a></p>
         </div> */}
-        <div className="[:where(&)_:where(p)]:[font-size:clamp(0.88rem,_1vw,_0.98rem)]! [:where(&)_:where(p)]:[line-height:1.6]! [:where(&)_:where(a)]:[font-size:clamp(0.88rem,_1vw,_0.98rem)]! [:where(&)_:where(a)]:[line-height:1.6]! [&_h3]:[color:#9e9c8d] [&_h3]:[margin-bottom:20px] [&_h3]:[font-size:1.5rem] [&_h3]:[display:flex] [&_h3]:[align-items:center] [&_h3]:[gap:10px] [&_h3]:[justify-content:center] [&_h3::before]:[content:attr(data-icon)] [&_h3::before]:[font-size:1.1rem] [&_p]:[opacity:0.8] [&_p]:[line-height:1.6] [&_p]:[color:white] [&_p]:[text-decoration:none] [&_p]:[transition:all_0.3s_ease] [&_p]:[font-size:1rem] [&_a]:[opacity:0.8] [&_a]:[line-height:1.6] [&_a]:[color:white] [&_a]:[text-decoration:none] [&_a]:[transition:all_0.3s_ease] [&_a]:[font-size:1rem] [&_a:hover]:[color:#00d4ff] [&_a:hover]:[transform:translateX(5px)] max-[768px]:[&_h3]:[font-size:1.1rem] max-[768px]:[&_h3]:[margin-bottom:15px] max-[768px]:[&_h3::before]:[font-size:1rem] max-[768px]:[&_p]:[font-size:0.9rem] max-[768px]:[&_a]:[font-size:0.9rem]">
+          <div className="[:where(&)_:where(p)]:[font-size:clamp(0.88rem,_1vw,_0.98rem)]! [:where(&)_:where(p)]:[line-height:1.6]! [:where(&)_:where(a)]:[font-size:clamp(0.88rem,_1vw,_0.98rem)]! [:where(&)_:where(a)]:[line-height:1.6]! [&_h3]:[color:#9e9c8d] [&_h3]:[margin-bottom:20px] [&_h3]:[font-size:1.5rem] [&_h3]:[display:flex] [&_h3]:[align-items:center] [&_h3]:[gap:10px] [&_h3]:[justify-content:center] [&_h3::before]:[content:attr(data-icon)] [&_h3::before]:[font-size:1.1rem] [&_p]:[opacity:0.8] [&_p]:[line-height:1.6] [&_p]:[color:white] [&_p]:[text-decoration:none] [&_p]:[transition:all_0.3s_ease] [&_p]:[font-size:1rem] [&_a]:[opacity:0.8] [&_a]:[line-height:1.6] [&_a]:[color:white] [&_a]:[text-decoration:none] [&_a]:[transition:all_0.3s_ease] [&_a]:[font-size:1rem] [&_a:hover]:[color:#00d4ff] [&_a:hover]:[transform:translateX(5px)] max-[768px]:[&_h3]:[font-size:1.1rem] max-[768px]:[&_h3]:[margin-bottom:15px] max-[768px]:[&_h3::before]:[font-size:1rem] max-[768px]:[&_p]:[font-size:0.9rem] max-[768px]:[&_a]:[font-size:0.9rem]">
           {/* <h3 data-icon="🔬">Follow us</h3>
           <p>Leading medical research and clinical trials advancing healthcare technology and treatment methodologies.</p>
           <p><a href="#">Clinical Research</a></p>
@@ -99,6 +98,7 @@ export default function Footer() {
               /> */}
           <NewsletterForm />
         </div>
+          </div>
       </div>
       <div className="[border-top:1px_solid_rgba(0,_212,_255,_0.2)] [padding-top:20px] [opacity:0.6] [color:burlywood] max-[768px]:[padding-top:15px] max-[768px]:[font-size:0.85rem]">
         <p>&copy; 2025 Own Aesthetics.</p>
