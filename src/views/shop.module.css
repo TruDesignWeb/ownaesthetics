@@ -57,7 +57,6 @@
 .hero h1 {
   max-width: 850px;
   margin: 0;
-  font-family: var(--font-mundial);
   font-size: clamp(3rem, 7.3vw, 6.6rem);
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -133,7 +132,6 @@
 .catalogHeading h2 {
   max-width: 660px;
   margin: 0;
-  font-family: var(--font-mundial);
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -211,7 +209,6 @@
 .productDetails h3 {
   margin: 0.7rem 0 0.45rem;
   color: var(--shop-ink);
-  font-family: var(--font-mundial);
   font-size: 1.55rem;
   font-weight: 400;
   line-height: 1.18;

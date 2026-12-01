@@ -197,7 +197,7 @@ export default function Shop() {
           <div className={styles.catalogHeading}>
             <div>
               <p className={styles.sectionLabel}>The gift shelf</p>
-              <h2 id="catalog-title">A little something for every ritual.</h2>
+              <h2 id="catalog-title">A little something for the holiday season</h2>
             </div>
             <p className={styles.catalogNote}>
               Product prices are shown in USD. In-clinic offers require an
@@ -248,11 +248,6 @@ export default function Shop() {
           </div>
         </section>
 
-        <aside className={styles.giftNote}>
-          <span className={styles.giftMark} aria-hidden="true">✳</span>
-          <p>Not sure what they’ll love?</p>
-          <a href="tel:15156721860">Call us and we’ll help you choose.</a>
-        </aside>
       </main>
       <Footer />
     </>
