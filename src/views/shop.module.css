@@ -225,6 +225,14 @@
   line-height: 1.65;
 }
 
+.productDetails > .productPrice {
+  min-height: 0;
+  margin-top: 0.8rem;
+  color: var(--shop-ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
 .productAction {
   display: inline-flex;
   align-items: center;
