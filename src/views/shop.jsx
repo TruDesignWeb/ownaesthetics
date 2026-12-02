@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
-import styles from "./shop.module.css";
+import styles from "./holiday-shop.module.css";
 
 const products = [
   {
@@ -11,11 +12,14 @@ const products = [
       "Come into Own Aesthetics to get your $25 gift card and pick your free travel sized AlumierMD product! Perfect Stocking Stuffers!",
     image: "/assets/images/shop/product1.png",
     alt: "AlumierMD Clear Shield product",
-    href: "https://maps.google.com/?q=7601+Office+Plaza+Dr+N+Unit+115+West+Des+Moines+IA+50266",
-    action: "Visit Own Aesthetics",
+    href: "https://buy.stripe.com/fZueVd7XzaYo2YLcmG4Ja0f",
+    action: "Buy Now",
     type: "In-office purchase",
     price: 25,
     external: true,
+    day: 1,
+    group: "giftcards",
+    badge: "Free travel-size product",
   },
   {
     brand: "AlumierMD",
@@ -24,10 +28,14 @@ const products = [
       "Nurse Lexi’s favorite product! Experience the transformative effects of AlumierMD’s MicroDerm Polish, a dual-action exfoliator designed to unveil a smoother, refreshed complexion. Pick up in office at Own Aesthetics 7601 Office Plaza Dr N, Unit 115, West Des Moines. This item is not shipped.",
     image: "/assets/images/shop/product2.webp",
     alt: "AlumierMD MicroDerm Polish tube",
-    href: "tel:15156721860",
-    action: "Call for in-office pickup",
+    href: "https://buy.stripe.com/9B64gzb9L3vWgPB1I24Ja01",
+    action: "Buy Now",
     type: "In-office pickup",
     price: 64.6,
+    originalPrice: 76,
+    day: 2,
+    group: "favorites",
+    badge: "15% off",
   },
   {
     brand: "Dysport",
@@ -36,34 +44,46 @@ const products = [
       "Get 150 units of Dysport® for the price of 120! Save $140 and get injected by Nurse Beth, who brings 10 years of injecting experience. Your treatment plan and the number of units used are decided with you and your provider at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
     image: "/assets/images/shop/product3.png",
     alt: "Dysport prescription injectable vial and box",
-    href: "tel:15156721860",
-    action: "Call to book",
+    href: "https://buy.stripe.com/fZu6oHb9L1nO9n9aey4Ja02",
+    action: "Buy Now",
     type: "In-clinic treatment",
     price: 560,
+    originalPrice: 700,
+    day: 12,
+    group: "injectables",
+    badge: "30 units included",
   },
   {
     brand: "BOTOX Cosmetic",
     name: "BOTOX® Cosmetic: 50 Units for the Price of 40",
     description:
       "Get 50 units of BOTOX® Cosmetic for the price of 40! Save $140 and get injected by Nurse Beth, who brings 10 years of injecting experience. Your treatment plan and the number of units used are decided with you and your provider at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
-    image: "/assets/images/shop/product4.png",
-    alt: "BOTOX Cosmetic prescription injectable vial",
-    href: "tel:15156721860",
-    action: "Call to book",
+    image: "/assets/images/images/female-patient-receiving-botox-injection-forehead.webp",
+    alt: "Patient receiving a Botox injection from a provider",
+    href: "https://buy.stripe.com/bJe4gz7Xz3vW8j59au4Ja03",
+    action: "Buy Now",
     type: "In-clinic treatment",
     price: 560,
+    originalPrice: 700,
+    day: 12,
+    group: "injectables",
+    badge: "10 units included",
   },
   {
     brand: "Own Aesthetics",
     name: "Microneedling: Buy 2 Treatments, Get 1 Free!",
     description:
       "Three microneedling treatments for the price of two, a $1,050 value! Microneedling may help improve the look of skin texture and tone, fine lines & wrinkles, pore size, etc. A series of treatments spaced 4-6 weeks apart gives the best-looking results. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
-    image: "/assets/images/shop/product5.jpeg",
-    alt: "Microneedling treatment in progress",
-    href: "tel:15156721860",
-    action: "Call to book",
+    image: "/assets/images/images/istock-skinpen.webp",
+    alt: "SkinPen microneedling treatment in progress",
+    href: "https://buy.stripe.com/3cI6oHelX2rSgPB72m4Ja04",
+    action: "Buy Now",
     type: "In-clinic treatment",
     price: 700,
+    originalPrice: 1050,
+    day: 11,
+    group: "treatments",
+    badge: "Buy 2, get 1 free",
   },
   {
     brand: "Own Aesthetics",
@@ -72,26 +92,33 @@ const products = [
       "Buy one syringe of dermal HA filler and get your second syringe 50% off! Injected by Nurse Beth, who brings more than 10 years of injecting experience. Your filler type and treatment plan are decided with your provider at your appointment. Any price difference or credit will be discussed first and handled at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
     image: "/assets/images/shop/product6.jpeg",
     alt: "Juvéderm injectable filler packaging",
-    href: "tel:15156721860",
-    action: "Call to book",
+    href: "https://buy.stripe.com/6oU4gz0v70jK0QDcmG4Ja05",
+    action: "Buy Now",
     type: "In-clinic treatment · Price for 2 syringes",
     price: 1125,
+    originalPrice: 1500,
+    day: 10,
+    group: "injectables",
+    badge: "Second syringe 50% off",
   },
   ...[
-    { price: 500, bonus: 100 },
-    { price: 250, bonus: 50 },
-    { price: 125, bonus: 25 },
-  ].map(({ price, bonus }) => ({
+    { price: 500, bonus: 100, href: "https://buy.stripe.com/dRmcN55Pr1nOard4Ue4Ja06" },
+    { price: 250, bonus: 50, href: "https://buy.stripe.com/dRmbJ15PraYo8j586q4Ja07" },
+    { price: 125, bonus: 25, href: "https://buy.stripe.com/bJe14ndhT0jK56TcmG4Ja08" },
+  ].map(({ price, bonus, href }) => ({
     brand: "Own Aesthetics",
     name: "Own Aesthetics Gift Card + 20% Bonus Gift Card",
     description: `Buy an Own Aesthetics gift card of $125 or more and get a bonus gift card worth 20%, free! $125 gets $25, $250 gets $50, $500 gets $100. Your gift card and your $${bonus} bonus card are each emailed within 24 hours of purchase. Bonus cards never expire. Gift cards cannot be used to purchase other 12 Days of Christmas offers. To help prevent fraud, gift card orders cannot exceed $1,000 in a 24-hour period.`,
     image: "/assets/images/shop/product7-10.jpeg",
     alt: "Own Aesthetics gift card",
-    href: "https://blvd.me/ownaesthetics/gift-cards",
+    href,
     action: "Buy gift card",
     type: `$${bonus} bonus gift card included`,
     price,
     external: true,
+    day: 9,
+    group: "giftcards",
+    badge: `+$${bonus} bonus card`,
   })),
   {
     brand: "Own Aesthetics",
@@ -100,22 +127,30 @@ const products = [
       "Three chemical peels for the price of two! At each visit, your provider recommends the peel that fits your skin that day and your goals, and you approve it before treatment. If there’s a price difference in peels, there will be an adjustment up and you pay the difference, or down and you get a refund or credit. All peels must be used by the same client. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
     image: "/assets/images/shop/product10.jpeg",
     alt: "Chemical peel treatment in progress",
-    href: "tel:15156721860",
-    action: "Call to book",
+    href: "https://buy.stripe.com/fZu7sL4Ln6I86aXgCW4Ja09",
+    action: "Buy Now",
     type: "In-clinic treatment",
     price: 300,
+    originalPrice: 450,
+    day: 8,
+    group: "treatments",
+    badge: "Buy 2, get 1 free",
   },
   {
     brand: "Own Aesthetics",
     name: "SaltH2O Signature Facial",
     description:
       "Own Aesthetics SaltH2O Signature Facial! Two professional facial technologies in one treatment: The SaltFacial and AQUAFIRMExs. Start with sea salt exfoliation to smooth away dull surface skin, followed by an AquaFirme XS enzyme polish for a deeper refresh, an infusion of hydrating AquaFirme XS serums, and ultrasound to finish. Regularly $350. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
-    image: "/assets/images/shop/product11.jpeg",
-    alt: "SaltH2O facial treatment in progress",
-    href: "tel:15156721860",
-    action: "Call to book",
+    image: "/assets/images/images/istock-facial_.webp",
+    alt: "Provider applying a facial exfoliating treatment",
+    href: "https://buy.stripe.com/dRmcN55Pr8QggPBaey4Ja0a",
+    action: "Buy Now",
     type: "In-clinic treatment",
     price: 295,
+    originalPrice: 350,
+    day: 7,
+    group: "treatments",
+    badge: "Save $55",
   },
   {
     brand: "Hydrinity",
@@ -124,10 +159,14 @@ const products = [
       "Jen’s favorite product! A rich overnight moisturizer with peptides and ceramides that supports the look of firmer, smoother, more resilient skin while you sleep. Suitable for all skin types. 1.7 oz (50 ml). Pick up in person at Own Aesthetics, 7601 Office Plaza Dr N, Unit 115, West Des Moines. This item is not shipped.",
     image: "/assets/images/shop/product12.webp",
     alt: "Hydrinity Célthera Advanced Overnight Repair Cream bottle",
-    href: "tel:15156721860",
-    action: "Call for in-office pickup",
+    href: "https://buy.stripe.com/dRm28r5PraYo8j53Qa4Ja0b",
+    action: "Buy Now",
     type: "In-office pickup",
     price: 112,
+    originalPrice: 160,
+    day: 6,
+    group: "favorites",
+    badge: "30% off",
   },
   {
     brand: "DE|RIVE",
@@ -136,22 +175,30 @@ const products = [
       "Dr. Folkers’s favorite product! DE|RIVE Daily Hair Support Serum is a lightweight, plant-based, hormone-free serum that nourishes the scalp and supports the look of thicker, fuller hair. Take-home bottle for daily use. Pick up in person at Own Aesthetics, 7601 Office Plaza Dr N, Unit 115, West Des Moines. This item is not shipped.",
     image: "/assets/images/shop/product13.webp",
     alt: "DE|RIVE Daily Hair Support Serum bottle",
-    href: "tel:15156721860",
-    action: "Call for in-office pickup",
+    href: "https://buy.stripe.com/5kQ4gz1zbd6w9n91I24Ja0c",
+    action: "Buy Now",
     type: "In-office pickup",
     price: 84,
+    originalPrice: 120,
+    day: 5,
+    group: "favorites",
+    badge: "30% off",
   },
   {
     brand: "Own Aesthetics",
     name: "$100 Off a Syringe of Injectable HA Dermal Filler",
     description:
       "$100 off one syringe of dermal HA filler! Injected by Nurse Beth, who brings more than 10 years of injecting experience. Your filler type and treatment plan are decided with your provider at your appointment. Any price difference or credit will be discussed first and handled at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
-    image: "/assets/images/shop/product14.jpeg",
-    alt: "Hyaluronic acid dermal filler product",
-    href: "tel:15156721860",
-    action: "Call to book",
+    image: "/assets/images/images/close-up-woman-getting-lip-filler-with-injection.jpg",
+    alt: "Patient receiving a hyaluronic acid lip filler treatment",
+    href: "https://buy.stripe.com/4gM8wP91DfeEdDp1I24Ja0d",
+    action: "Buy Now",
     type: "In-clinic treatment",
     price: 650,
+    originalPrice: 750,
+    day: 4,
+    group: "injectables",
+    badge: "Save $100",
   },
   {
     brand: "Hydrinity",
@@ -160,96 +207,188 @@ const products = [
       "Nurse Beth’s favorite product! Powerful multi-acid resurfacing meets biomimetic exosome delivered retinal in this high-performance treatment pad designed to optimize renewal, refine texture, and restore radiance—no matter your skin story. Box includes 20 treatment pads. Pick up in person at Own Aesthetics, 7601 Office Plaza Dr N, Unit 115, West Des Moines. This item is not shipped.",
     image: "/assets/images/shop/product15.webp",
     alt: "Hydrinity RetaXome Retinal Boost Treatment Pads box",
-    href: "tel:15156721860",
-    action: "Call for in-office pickup",
+    href: "https://buy.stripe.com/bJe9AT3Hjd6wfLx4Ue4Ja0e",
+    action: "Buy Now",
     type: "In-office pickup",
     price: 63,
+    originalPrice: 90,
+    day: 3,
+    group: "favorites",
+    badge: "30% off",
   },
 ];
 
-export default function Shop() {
+const categories = [
+  {
+    id: "treatments",
+    label: "Facials, Peels & Microneedling",
+    shortLabel: "Treatments",
+    intro: "Winter skin, with offers to book through December 2027.",
+  },
+  {
+    id: "injectables",
+    label: "Botox, Dysport & Filler",
+    shortLabel: "Injectables",
+    intro: "All injectable treatments take place in office after an in-person assessment.",
+  },
+  {
+    id: "favorites",
+    label: "Staff Favorite Skincare",
+    shortLabel: "Staff favorites",
+    intro: "The products our team reaches for, at holiday pricing.",
+  },
+  {
+    id: "giftcards",
+    label: "Christmas Gift Cards",
+    shortLabel: "Gift cards",
+    intro: "A stocking stuffer or a little something extra for someone you love.",
+  },
+];
+
+const formatPrice = (price) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(price);
+
+export default function Shop({ embedded = false }) {
+  const Wrapper = embedded ? "div" : "main";
+  const Title = embedded ? "h2" : "h1";
   return (
     <>
-      <Navbar />
-      <main className={styles.shop}>
-        <section className={styles.hero} aria-labelledby="shop-title">
-          <div className={styles.heroInner}>
-            <p className={styles.season}>A seasonal edit from Own Aesthetics</p>
-            <h1 id="shop-title">Good things for your skin, all wrapped up.</h1>
-            <div className={styles.heroBottom}>
-              <p>
-                Thoughtful skincare finds and in-clinic favorites for the people
-                on your list — yourself included.
-              </p>
-              <a className={styles.heroLink} href="#shop-products">
-                Browse the collection <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <span className={styles.heroStamp} aria-hidden="true">
-              Holiday
-              <br />
-              edit
-            </span>
-          </div>
-        </section>
+      {!embedded && <Navbar />}
+      <Wrapper className={`${styles.event} ${embedded ? styles.embedded : styles.standalone}`}>
+        <div className={styles.announcement}>
+          All 12 Christmas offers available December 4–15, 2026
+        </div>
+        <div className={styles.stripe} aria-hidden="true" />
 
-        <section className={styles.catalog} id="shop-products" aria-labelledby="catalog-title">
-          <div className={styles.catalogHeading}>
-            <div>
-              <p className={styles.sectionLabel}>The gift shelf</p>
-              <h2 id="catalog-title">A little something for the holiday season</h2>
+        <header className={styles.hero}>
+          <div className={styles.heroOrnament} aria-hidden="true">✳</div>
+          <p className={styles.eventDate}>Holiday event · December 4–15</p>
+          <p className={styles.merry}>Merry &amp; Bright</p>
+          <Title className={embedded ? styles.embeddedTitle : undefined}>12 Days of Christmas</Title>
+          <p className={styles.heroSubhead}>But why wait one day at a time?</p>
+          <p className={styles.heroCopy}>
+            All twelve holiday offers on treatments, injectables, staff-favorite
+            skincare, and gift cards are available throughout the event.
+          </p>
+          <div className={styles.heroFacts}>
+            <span>All offers, every day</span>
+            <span>Treatments redeem through 2027</span>
+            <span>Shop offers below</span>
+          </div>
+        </header>
+        <div className={styles.goldRule} aria-hidden="true" />
+
+        <nav className={styles.categoryNav} aria-label="Christmas offer categories">
+          <a className={styles.categoryPill} href="#shop-products">All 12 offers · 15 options</a>
+          {categories.map((category) => (
+            <a className={styles.categoryPill} href={`#${category.id}`} key={category.id}>
+              {category.shortLabel} ({products.filter((product) => product.group === category.id).length})
+            </a>
+          ))}
+        </nav>
+
+        <div className={styles.catalog} id="shop-products">
+          {categories.map((category) => {
+            const categoryProducts = products
+              .filter((product) => product.group === category.id)
+              .sort((a, b) => a.day - b.day);
+
+            return (
+              <section className={styles.category} id={category.id} key={category.id}>
+                <p className={styles.eyebrow}>{category.intro}</p>
+                <h2>{category.label}</h2>
+                <div className={styles.productGrid}>
+                  {categoryProducts.map((product, index) => (
+                    <article className={styles.product} key={`${product.day}-${index}`}>
+                      <div className={styles.productTop}>
+                        <span className={styles.day}>Day {product.day}</span>
+                        <span className={styles.offerBadge}>{product.badge}</span>
+                      </div>
+                      <div className={styles.productImage}>
+                        <Image
+                          src={product.image}
+                          alt={product.alt}
+                          fill
+                          style={{ objectFit: "contain" }}
+                          sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 30vw"
+                        />
+                      </div>
+                      <p className={styles.brand}>{product.brand}</p>
+                      <h3>{product.name}</h3>
+                      <p className={styles.description}>{product.description}</p>
+                      <div className={styles.priceRow}>
+                        <span>{formatPrice(product.price)}</span>
+                        {product.originalPrice && (
+                          <s aria-label={`Regular price ${formatPrice(product.originalPrice)}`}>
+                            {formatPrice(product.originalPrice)}
+                          </s>
+                        )}
+                      </div>
+                      <a
+                        className={styles.buyButton}
+                        href={product.href}
+                        target={product.external ? "_blank" : undefined}
+                        rel={product.external ? "noopener noreferrer" : undefined}
+                        aria-label={`${product.action}: ${product.name}${product.external ? " (opens in a new tab)" : ""}`}
+                      >
+                        {product.action}
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+
+          <section className={styles.how} id="how-it-works">
+            <div className={styles.stripe} aria-hidden="true" />
+            <div className={styles.howContent}>
+              <p className={styles.eyebrow}>Easy holiday shopping</p>
+              <h2>How the 12 Days event works</h2>
+              <div className={styles.steps}>
+                <article>
+                  <span>1</span>
+                  <h3>Choose an offer</h3>
+                  <p>Browse any of the twelve offers during December 4–15.</p>
+                </article>
+                <article>
+                  <span>2</span>
+                  <h3>Call or shop gift cards</h3>
+                  <p>Book treatments and arrange in-office pickup by phone. Gift cards are purchased through Boulevard.</p>
+                </article>
+                <article>
+                  <span>3</span>
+                  <h3>Book when you’re ready</h3>
+                  <p>Eligible treatments can be booked and received through December 31, 2027.</p>
+                </article>
+              </div>
             </div>
-            <p className={styles.catalogNote}>
-              Product prices are shown in USD. In-clinic offers require an
-              appointment; skincare items marked for pickup are not shipped.
+          </section>
+
+          <section className={styles.terms}>
+            <h2>Promotion terms</h2>
+            <ul>
+              <li>Offers are available December 4–15, 2026. All offers can be purchased during that window.</li>
+              <li>Offers cannot be combined with other discounts or promotions. Gift cards cannot be used to purchase 12 Days offers.</li>
+              <li>Gift card bonus options are listed at $125, $250, and $500. Gift card orders cannot exceed $1,000 in 24 hours.</li>
+              <li>Treatments must be booked and received by December 31, 2027.</li>
+              <li>Injectables are prescription treatments provided in office by a licensed medical professional after an in-person assessment.</li>
+              <li>Skincare items marked for in-office pickup are not shipped. Prices are in US dollars; tax may be added at checkout.</li>
+            </ul>
+            <p className={styles.legalLinks}>
+              <Link href="/holiday-terms">Terms of Service</Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/refund">Refund Policy</Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/privacy">Privacy Policy</Link>
             </p>
-          </div>
-
-          <div className={styles.productGrid}>
-            {products.map((product, index) => (
-              <article className={styles.product} key={product.image}>
-                <div className={styles.productImage}>
-                  <span className={styles.productNumber} aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <Image
-                    src={product.image}
-                    alt={product.alt}
-                    width={640}
-                    height={640}
-                    sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 30vw"
-                  />
-                </div>
-                <div className={styles.productDetails}>
-                  <div className={styles.productMeta}>
-                    <span>{product.brand}</span>
-                    <span>{product.type}</span>
-                  </div>
-                  <h3>{product.name}</h3>
-                  <p>{product.description}</p>
-                  <p className={styles.productPrice}>
-                    {new Intl.NumberFormat("en-US", {
-                      style: "currency",
-                      currency: "USD",
-                    }).format(product.price)}
-                  </p>
-                  <a
-                    className={styles.productAction}
-                    href={product.href}
-                    target={product.external ? "_blank" : undefined}
-                    rel={product.external ? "noopener noreferrer" : undefined}
-                    aria-label={`${product.action} — ${product.name}${product.external ? " (opens in a new tab)" : ""}`}
-                  >
-                    {product.action} {product.external && <span aria-hidden="true">↗</span>}
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-      </main>
-      <Footer />
+          </section>
+        </div>
+      </Wrapper>
+      {!embedded && <Footer />}
     </>
   );
 }

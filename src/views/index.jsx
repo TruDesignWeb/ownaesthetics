@@ -11,6 +11,7 @@ import TestimonialShowcase from "../components/testimonial-showcase";
 import SocialMedia from "../components/social-media";
 import Link from "next/link";
 import MembershipBanner from "../components/membership-banner";
+import Shop from "./shop";
 
 const featureCards = [
   {
@@ -583,6 +584,7 @@ export default function Home() {
         id="content"
       >
         {/* luh comment so i can push sm  */}
+        <Shop embedded />
         <MembershipBanner />
         <Features
           title="Featured Services"
