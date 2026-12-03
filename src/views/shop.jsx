@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+import HolidayCountdown from "../components/holiday-countdown";
 import styles from "./holiday-shop.module.css";
 
 const products = [
@@ -58,8 +58,9 @@ const products = [
     name: "BOTOX® Cosmetic: 50 Units for the Price of 40",
     description:
       "Get 50 units of BOTOX® Cosmetic for the price of 40! Save $140 and get injected by Nurse Beth, who brings 10 years of injecting experience. Your treatment plan and the number of units used are decided with you and your provider at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
-    image: "/assets/images/images/female-patient-receiving-botox-injection-forehead.webp",
-    alt: "Patient receiving a Botox injection from a provider",
+    image: "/assets/images/shop/botox-vial.jpeg",
+    alt: "BOTOX Cosmetic vial and injection needle",
+    imageFit: "contain",
     href: "https://buy.stripe.com/bJe4gz7Xz3vW8j59au4Ja03",
     action: "Buy Now",
     type: "In-clinic treatment",
@@ -90,8 +91,8 @@ const products = [
     name: "Dermal HA Filler: Buy 1 Syringe, Get the 2nd 50% Off",
     description:
       "Buy one syringe of dermal HA filler and get your second syringe 50% off! Injected by Nurse Beth, who brings more than 10 years of injecting experience. Your filler type and treatment plan are decided with your provider at your appointment. Any price difference or credit will be discussed first and handled at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
-    image: "/assets/images/shop/product6.jpeg",
-    alt: "Juvéderm injectable filler packaging",
+    image: "/assets/images/shop/dermal-filler-products.jpg",
+    alt: "Restylane and Juvéderm dermal filler product boxes",
     href: "https://buy.stripe.com/6oU4gz0v70jK0QDcmG4Ja05",
     action: "Buy Now",
     type: "In-clinic treatment · Price for 2 syringes",
@@ -141,8 +142,9 @@ const products = [
     name: "SaltH2O Signature Facial",
     description:
       "Own Aesthetics SaltH2O Signature Facial! Two professional facial technologies in one treatment: The SaltFacial and AQUAFIRMExs. Start with sea salt exfoliation to smooth away dull surface skin, followed by an AquaFirme XS enzyme polish for a deeper refresh, an infusion of hydrating AquaFirme XS serums, and ultrasound to finish. Regularly $350. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
-    image: "/assets/images/images/istock-facial_.webp",
-    alt: "Provider applying a facial exfoliating treatment",
+    image: "/assets/images/shop/saltfacial-room.jpg",
+    alt: "SaltFacial and AQUAFIRME XS equipment in the Own Aesthetics treatment room",
+    imageFit: "cover",
     href: "https://buy.stripe.com/dRmcN55Pr8QggPBaey4Ja0a",
     action: "Buy Now",
     type: "In-clinic treatment",
@@ -189,8 +191,8 @@ const products = [
     name: "$100 Off a Syringe of Injectable HA Dermal Filler",
     description:
       "$100 off one syringe of dermal HA filler! Injected by Nurse Beth, who brings more than 10 years of injecting experience. Your filler type and treatment plan are decided with your provider at your appointment. Any price difference or credit will be discussed first and handled at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
-    image: "/assets/images/images/close-up-woman-getting-lip-filler-with-injection.jpg",
-    alt: "Patient receiving a hyaluronic acid lip filler treatment",
+    image: "/assets/images/shop/dermal-filler-products.jpg",
+    alt: "Restylane and Juvéderm dermal filler product boxes",
     href: "https://buy.stripe.com/4gM8wP91DfeEdDp1I24Ja0d",
     action: "Buy Now",
     type: "In-clinic treatment",
@@ -223,25 +225,21 @@ const categories = [
     id: "treatments",
     label: "Facials, Peels & Microneedling",
     shortLabel: "Treatments",
-    intro: "Winter skin, with offers to book through December 2027.",
   },
   {
     id: "injectables",
     label: "Botox, Dysport & Filler",
     shortLabel: "Injectables",
-    intro: "All injectable treatments take place in office after an in-person assessment.",
   },
   {
     id: "favorites",
     label: "Staff Favorite Skincare",
     shortLabel: "Staff favorites",
-    intro: "The products our team reaches for, at holiday pricing.",
   },
   {
     id: "giftcards",
     label: "Christmas Gift Cards",
     shortLabel: "Gift cards",
-    intro: "A stocking stuffer or a little something extra for someone you love.",
   },
 ];
 
@@ -253,36 +251,61 @@ const formatPrice = (price) =>
 
 export default function Shop({ embedded = false }) {
   const Wrapper = embedded ? "div" : "main";
-  const Title = embedded ? "h2" : "h1";
   return (
     <>
-      {!embedded && <Navbar />}
       <Wrapper className={`${styles.event} ${embedded ? styles.embedded : styles.standalone}`}>
         <div className={styles.announcement}>
-          All 12 Christmas offers available December 4–15, 2026
+          All 12 Christmas offers available online <span aria-hidden="true">·</span> December 4–16
         </div>
         <div className={styles.stripe} aria-hidden="true" />
 
-        <header className={styles.hero}>
-          <div className={styles.heroOrnament} aria-hidden="true">✳</div>
-          <p className={styles.eventDate}>Holiday event · December 4–15</p>
-          <p className={styles.merry}>Merry &amp; Bright</p>
-          <Title className={embedded ? styles.embeddedTitle : undefined}>12 Days of Christmas</Title>
-          <p className={styles.heroSubhead}>But why wait one day at a time?</p>
-          <p className={styles.heroCopy}>
-            All twelve holiday offers on treatments, injectables, staff-favorite
-            skincare, and gift cards are available throughout the event.
-          </p>
-          <div className={styles.heroFacts}>
-            <span>All offers, every day</span>
-            <span>Treatments redeem through 2027</span>
-            <span>Shop offers below</span>
+        {!embedded && (
+          <nav className={styles.shopNav} aria-label="Shop categories">
+            <Link href="/" className={styles.navBrand} aria-label="Own Aesthetics home">
+              <Image
+                src="/assets/images/OWN Branding/OWN Final Logos/Print CMYK/Logo Icon/PNG/OWN_Icon_CMYK_Navy.png"
+                alt="Own Aesthetics"
+                width={52}
+                height={52}
+              />
+            </Link>
+            <div className={styles.navLinks}>
+              <a href="#treatments">Treatments</a>
+              <a href="#injectables">Injectables</a>
+              <a href="#favorites">Staff Favorites</a>
+              <a href="#giftcards">Gift Cards</a>
+              <a href="#how-it-works">How It Works</a>
+            </div>
+            <button type="button" className={styles.cartButton} aria-label="Cart, 0 items, total $0">
+              Cart (0) · $0
+            </button>
+          </nav>
+        )}
+
+        <header className={styles.hero} id="twelve-days-section">
+          <div className={styles.snowfall} aria-hidden="true" />
+          <div className={styles.heroContent}>
+            <Image
+              className={styles.heroLogo}
+              src="/assets/images/OWN Branding/OWN Final Logos/Print CMYK/Primary Logo/PNG/OWN_Primary Logo_CMYK_White.png"
+              alt="Own Aesthetics"
+              width={210}
+              height={150}
+              priority
+            />
+            <p className={styles.eventDate}>Holiday event · Dec 4 – Dec 16</p>
+            <p className={styles.merry}>Merry &amp; Bright</p>
+            <h1 className={styles.heroTitle}>12 Days of <em>Christmas</em></h1>
+            <p className={styles.heroCopy}>
+              Stock up on your favorite medical-grade skincare, bank your 2027 injectables and facial packages, and check everyone off your holiday list. <strong>Available online now through December 16.</strong>
+            </p>
+            <HolidayCountdown />
           </div>
         </header>
         <div className={styles.goldRule} aria-hidden="true" />
 
         <nav className={styles.categoryNav} aria-label="Christmas offer categories">
-          <a className={styles.categoryPill} href="#shop-products">All 12 offers · 15 options</a>
+          <a className={styles.categoryPill} href="#shop-products">All offers · 15 options</a>
           {categories.map((category) => (
             <a className={styles.categoryPill} href={`#${category.id}`} key={category.id}>
               {category.shortLabel} ({products.filter((product) => product.group === category.id).length})
@@ -298,13 +321,11 @@ export default function Shop({ embedded = false }) {
 
             return (
               <section className={styles.category} id={category.id} key={category.id}>
-                <p className={styles.eyebrow}>{category.intro}</p>
                 <h2>{category.label}</h2>
                 <div className={styles.productGrid}>
                   {categoryProducts.map((product, index) => (
                     <article className={styles.product} key={`${product.day}-${index}`}>
                       <div className={styles.productTop}>
-                        <span className={styles.day}>Day {product.day}</span>
                         <span className={styles.offerBadge}>{product.badge}</span>
                       </div>
                       <div className={styles.productImage}>
@@ -312,7 +333,7 @@ export default function Shop({ embedded = false }) {
                           src={product.image}
                           alt={product.alt}
                           fill
-                          style={{ objectFit: "contain" }}
+                          style={{ objectFit: product.imageFit || "contain" }}
                           sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 30vw"
                         />
                       </div>
@@ -352,7 +373,7 @@ export default function Shop({ embedded = false }) {
                 <article>
                   <span>1</span>
                   <h3>Choose an offer</h3>
-                  <p>Browse any of the twelve offers during December 4–15.</p>
+                  <p>Browse any of the twelve offers during December 4–16.</p>
                 </article>
                 <article>
                   <span>2</span>
@@ -371,7 +392,7 @@ export default function Shop({ embedded = false }) {
           <section className={styles.terms}>
             <h2>Promotion terms</h2>
             <ul>
-              <li>Offers are available December 4–15, 2026. All offers can be purchased during that window.</li>
+              <li>Offers are available December 4–16, 2026. All offers can be purchased during that window.</li>
               <li>Offers cannot be combined with other discounts or promotions. Gift cards cannot be used to purchase 12 Days offers.</li>
               <li>Gift card bonus options are listed at $125, $250, and $500. Gift card orders cannot exceed $1,000 in 24 hours.</li>
               <li>Treatments must be booked and received by December 31, 2027.</li>
