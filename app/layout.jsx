@@ -45,8 +45,8 @@ export default function RootLayout({ children }) {
       <body>
         <Analytics />
         <AuthProvider>{children}</AuthProvider>
-        <MembershipPopup />
-        <GiftCardPopup />
+        {/* <MembershipPopup />
+        <GiftCardPopup /> */}
         <PreferWebp />
         {/* Boulevard Self-Booking overlay */}
         <Script id="boulevard-booking" strategy="afterInteractive">
