@@ -584,7 +584,9 @@ export default function Home() {
         id="content"
       >
         {/* luh comment so i can push sm  */}
-        <Shop embedded />
+        <div id="shop">
+          <Shop embedded />
+        </div>
         <MembershipBanner />
         <Features
           title="Featured Services"
