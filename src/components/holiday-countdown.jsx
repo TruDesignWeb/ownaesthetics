@@ -11,7 +11,7 @@ const units = [
 ];
 
 function getTimeLeft() {
-  let remaining = Math.max(0, new Date(2026, 11, 16, 23, 59, 59).getTime() - Date.now());
+  let remaining = Math.max(0, new Date("2026-12-17T00:00:00-06:00").getTime() - Date.now());
 
   return units.map(([label, duration]) => {
     const value = Math.floor(remaining / duration);

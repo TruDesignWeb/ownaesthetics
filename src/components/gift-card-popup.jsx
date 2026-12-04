@@ -105,7 +105,7 @@ export default function GiftCardPopup() {
         </div>
 
         <div className="gift-card-popup-copy">
-          <p className="gift-card-popup-kicker">BLACK FRIDAY · NOV 23 – 30</p>
+          <p className="gift-card-popup-kicker">12 DAYS OF CHRISTMAS · DEC 5 – 16</p>
           <h2 id="gift-card-popup-title">
             Give a gift card.
             <em>Get 20% back.</em>

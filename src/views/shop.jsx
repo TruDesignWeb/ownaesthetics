@@ -255,7 +255,7 @@ export default function Shop({ embedded = false }) {
     <>
       <Wrapper className={`${styles.event} ${embedded ? styles.embedded : styles.standalone}`}>
         <div className={styles.announcement}>
-          All 12 Christmas offers available online <span aria-hidden="true">·</span> December 4–16
+          All 12 Christmas offers available online <span aria-hidden="true">·</span> December 5–16
         </div>
         <div className={styles.stripe} aria-hidden="true" />
 
@@ -293,11 +293,11 @@ export default function Shop({ embedded = false }) {
               height={150}
               priority
             />
-            <p className={styles.eventDate}>Holiday event · Dec 4 – Dec 16</p>
+            <p className={styles.eventDate}>Holiday event · Dec 5 – Dec 16</p>
             <p className={styles.merry}>Merry &amp; Bright</p>
             <h1 className={styles.heroTitle}>12 Days of <em>Christmas</em></h1>
             <p className={styles.heroCopy}>
-              Stock up on your favorite medical-grade skincare, bank your 2027 injectables and facial packages, and check everyone off your holiday list. <strong>Available online now through December 16.</strong>
+              Stock up on your favorite medical-grade skincare, bank your 2027 injectables and facial packages, and check everyone off your holiday list. <strong>Available now through December 16</strong>
             </p>
             <HolidayCountdown />
           </div>
@@ -373,7 +373,7 @@ export default function Shop({ embedded = false }) {
                 <article>
                   <span>1</span>
                   <h3>Choose an offer</h3>
-                  <p>Browse any of the twelve offers during December 4–16.</p>
+                  <p>Browse any of the twelve offers during December 5–16.</p>
                 </article>
                 <article>
                   <span>2</span>
@@ -392,7 +392,7 @@ export default function Shop({ embedded = false }) {
           <section className={styles.terms}>
             <h2>Promotion terms</h2>
             <ul>
-              <li>Offers are available December 4–16, 2026. All offers can be purchased during that window.</li>
+              <li>Offers are available December 5–16, 2026. All offers can be purchased during that window.</li>
               <li>Offers cannot be combined with other discounts or promotions. Gift cards cannot be used to purchase 12 Days offers.</li>
               <li>Gift card bonus options are listed at $125, $250, and $500. Gift card orders cannot exceed $1,000 in 24 hours.</li>
               <li>Treatments must be booked and received by December 31, 2027.</li>

@@ -201,9 +201,12 @@
 }
 
 .heroCopy strong {
+  display: block;
   color: var(--gold-light);
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.35;
+  margin-top: 0.25rem;
+  white-space: nowrap;
 }
 
 .countdown {

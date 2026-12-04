@@ -31,7 +31,7 @@ export default function HolidayTerms() {
 
           <h2>2. The 12 Days of Christmas offers</h2>
           <ul>
-            <li>Offers are available for purchase online from December 4, 2026 through 11:59 p.m. Central Time on December 15, 2026, or while supplies last.</li>
+            <li>Offers are available for purchase online from December 5, 2026 through 11:59 p.m. Central Time on December 16, 2026, or while supplies last.</li>
             <li>All offers are available for the full promotion period. You may buy any offer on any day.</li>
             <li>Each offer is a separate purchase. You may buy more than one offer, but two offers cannot be applied to the same product or treatment.</li>
             <li>A particular offer may end early once it sells out.</li>
