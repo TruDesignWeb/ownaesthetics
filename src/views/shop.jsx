@@ -39,9 +39,9 @@ const products = [
   },
   {
     brand: "Dysport",
-    name: "Dysport®: 150 Units for the Price of 120 Units",
+    name: "Dysport®: 150 Units for the Price 120 Units ($700 Value)",
     description:
-      "Get 150 units of Dysport® for the price of 120! Save $140 and get injected by Nurse Beth, who brings 10 years of injecting experience. Your treatment plan and the number of units used are decided with you and your provider at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
+      "Get 150 units of Dysport® for the price of 120! Save $140 and get injected by Nurse Beth, who brings 10 years of injecting experience. Your treatment plan and the number of units used are decided with you and your provider at your appointment. You must use all units during the same appointment. Performed at Own Aesthetics, West Des Moines. Book your appointment directly through our online booking system!",
     image: "/assets/images/shop/product3.png",
     alt: "Dysport prescription injectable vial and box",
     href: "https://buy.stripe.com/fZu6oHb9L1nO9n9aey4Ja02",
@@ -55,9 +55,9 @@ const products = [
   },
   {
     brand: "BOTOX Cosmetic",
-    name: "BOTOX® Cosmetic: 50 Units for the Price of 40",
+    name: "BOTOX® Cosmetic: 50 Units for the Price of 40 ($750 Value)",
     description:
-      "Get 50 units of BOTOX® Cosmetic for the price of 40! Save $140 and get injected by Nurse Beth, who brings 10 years of injecting experience. Your treatment plan and the number of units used are decided with you and your provider at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
+      "Get 50 units of BOTOX® Cosmetic for the price of 40! Save $140 and get injected by Nurse Beth, who brings 10 years of injecting experience. Your treatment plan and the number of units used are decided with you and your provider at your appointment. You must use all units during the same appointment. Performed at Own Aesthetics, West Des Moines. Book your appointment directly through our online booking system!",
     image: "/assets/images/shop/botox-vial.jpeg",
     alt: "BOTOX Cosmetic vial and injection needle",
     imageFit: "contain",
@@ -72,9 +72,9 @@ const products = [
   },
   {
     brand: "Own Aesthetics",
-    name: "Microneedling: Buy 2 Treatments, Get 1 Free!",
+    name: "Microneedling: Buy 2 Treatments, Get 1 Free! ($1,050 Value)",
     description:
-      "Three microneedling treatments for the price of two, a $1,050 value! Microneedling may help improve the look of skin texture and tone, fine lines & wrinkles, pore size, etc. A series of treatments spaced 4-6 weeks apart gives the best-looking results. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
+      "Three microneedling treatments for the price of two, a $1,050 value! Microneedling may help improve the look of skin texture and tone, fine lines & wrinkles, pore size, etc. A series of treatments spaced 4-6 weeks apart gives the best-looking results. Performed at Own Aesthetics, West Des Moines. Book your appointment directly through our online booking system!",
     image: "/assets/images/images/istock-skinpen.webp",
     alt: "SkinPen microneedling treatment in progress",
     href: "https://buy.stripe.com/3cI6oHelX2rSgPB72m4Ja04",
@@ -88,9 +88,9 @@ const products = [
   },
   {
     brand: "Own Aesthetics",
-    name: "Dermal HA Filler: Buy 1 Syringe, Get the 2nd 50% Off",
+    name: "Dermal HA Filler: Buy 1 Syringe, Get the 2nd 50% Off (Price for 2 Syringes) ($1,500 Value)",
     description:
-      "Buy one syringe of dermal HA filler and get your second syringe 50% off! Injected by Nurse Beth, who brings more than 10 years of injecting experience. Your filler type and treatment plan are decided with your provider at your appointment. Any price difference or credit will be discussed first and handled at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
+      "Buy one syringe of dermal HA filler and get your second syringe 50% off! Injected by Nurse Beth, who brings more than 10 years of injecting experience. Your filler type and treatment plan are decided with your provider at your appointment. Any price difference or credit will be discussed first and handled at your appointment. You must use both syringes during the same appointment. Performed at Own Aesthetics, West Des Moines. Book your appointment directly through our online booking system!",
     image: "/assets/images/shop/dermal-filler-products.jpg",
     alt: "Restylane and Juvéderm dermal filler product boxes",
     href: "https://buy.stripe.com/6oU4gz0v70jK0QDcmG4Ja05",
@@ -103,29 +103,29 @@ const products = [
     badge: "Second syringe 50% off",
   },
   ...[
-    { price: 500, bonus: 100, href: "https://buy.stripe.com/dRmcN55Pr1nOard4Ue4Ja06" },
-    { price: 250, bonus: 50, href: "https://buy.stripe.com/dRmbJ15PraYo8j586q4Ja07" },
-    { price: 125, bonus: 25, href: "https://buy.stripe.com/bJe14ndhT0jK56TcmG4Ja08" },
-  ].map(({ price, bonus, href }) => ({
+    { price: 500, bonus: 100, name: "Own Aesthetics $500 Gift Card, + 20% Bonus ($600 value)", href: "https://buy.stripe.com/dRmcN55Pr1nOard4Ue4Ja06" },
+    { price: 250, bonus: 50, name: "Own Aesthetics $250 Gift Card + 20% Bonus ($300 value)", href: "https://buy.stripe.com/bJmbJ15PraYo8j586q4Ja07" },
+    { price: 125, bonus: 25, name: "Own Aesthetics $125 Gift Card + 20% Bonus ($150 value)", href: "https://buy.stripe.com/bJe14ndhT0jK56TcmG4Ja08" },
+  ].map(({ price, bonus, name, href }) => ({
     brand: "Own Aesthetics",
-    name: "Own Aesthetics Gift Card + 20% Bonus Gift Card",
-    description: `Buy an Own Aesthetics gift card of $125 or more and get a bonus gift card worth 20%, free! $125 gets $25, $250 gets $50, $500 gets $100. Your gift card and your $${bonus} bonus card are each emailed within 24 hours of purchase. Bonus cards never expire. Gift cards cannot be used to purchase other 12 Days of Christmas offers. To help prevent fraud, gift card orders cannot exceed $1,000 in a 24-hour period.`,
+    name,
+    description: `Purchase an OWN Aesthetics gift card of $125 or more and receive an additional 20% in bonus value! Your gift card will be emailed within 24 hours of purchase. Bonus value never expires! Gift cards cannot be used to purchase other 12 Days of Christmas offers. To help prevent fraud, gift card orders cannot exceed $1,000 in a 24-hour period.`,
     image: "/assets/images/shop/product7-10.jpeg",
     alt: "Own Aesthetics gift card",
     href,
     action: "Buy gift card",
-    type: `$${bonus} bonus gift card included`,
+    type: `+20% bonus added`,
     price,
     external: true,
     day: 9,
     group: "giftcards",
-    badge: `+$${bonus} bonus card`,
+    badge: `+20% bonus`,
   })),
   {
     brand: "Own Aesthetics",
-    name: "Buy 2 Chemical Peels and Get 1 FREE!",
+    name: "Buy 2 Chemical Peels and Get 1 FREE! ($450 Value)",
     description:
-      "Three chemical peels for the price of two! At each visit, your provider recommends the peel that fits your skin that day and your goals, and you approve it before treatment. If there’s a price difference in peels, there will be an adjustment up and you pay the difference, or down and you get a refund or credit. All peels must be used by the same client. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
+      "Three chemical peels for the price of two! At each visit, your provider recommends the peel that fits your skin that day and your goals, and you approve it before treatment. If there's a price difference in peels, there will be an adjustment up and you pay the difference, or down and you get a refund or credit. All peels must be used by the same client. Performed at Own Aesthetics, West Des Moines. Book your appointment directly through our online booking system!",
     image: "/assets/images/shop/product10.jpeg",
     alt: "Chemical peel treatment in progress",
     href: "https://buy.stripe.com/fZu7sL4Ln6I86aXgCW4Ja09",
@@ -139,9 +139,9 @@ const products = [
   },
   {
     brand: "Own Aesthetics",
-    name: "SaltH2O Signature Facial",
+    name: "SaltH2O Signature Facial ($350 Value)",
     description:
-      "Own Aesthetics SaltH2O Signature Facial! Two professional facial technologies in one treatment: The SaltFacial and AQUAFIRMExs. Start with sea salt exfoliation to smooth away dull surface skin, followed by an AquaFirme XS enzyme polish for a deeper refresh, an infusion of hydrating AquaFirme XS serums, and ultrasound to finish. Regularly $350. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
+      "Own Aesthetics SaltH2O Signature Facial! Two professional facial technologies in one treatment: The SaltFacial and AQUAFIRMExs. Start with sea salt exfoliation to smooth away dull surface skin, followed by an AquaFirme XS enzyme polish for a deeper refresh, an infusion of hydrating AquaFirme XS serums, and ultrasound to finish. Regularly $350. Performed at Own Aesthetics, West Des Moines. Book your appointment directly through our online booking system!",
     image: "/assets/images/shop/saltfacial-room.jpg",
     alt: "SaltFacial and AQUAFIRME XS equipment in the Own Aesthetics treatment room",
     imageFit: "cover",
@@ -188,9 +188,9 @@ const products = [
   },
   {
     brand: "Own Aesthetics",
-    name: "$100 Off a Syringe of Injectable HA Dermal Filler",
+    name: "$100 Off a Syringe of Injectable HA Dermal Filler ($750 Value)",
     description:
-      "$100 off one syringe of dermal HA filler! Injected by Nurse Beth, who brings more than 10 years of injecting experience. Your filler type and treatment plan are decided with your provider at your appointment. Any price difference or credit will be discussed first and handled at your appointment. Performed at Own Aesthetics, West Des Moines. Call 515-672-1860 to book your appointment and mention your 12 Days of Christmas purchase.",
+      "$100 off one syringe of dermal HA filler! Injected by Nurse Beth, who brings more than 10 years of injecting experience. Your filler type and treatment plan are decided with your provider at your appointment. Any price difference or credit will be discussed first and handled at your appointment. Performed at Own Aesthetics, West Des Moines. Book your appointment directly through our online booking system!",
     image: "/assets/images/shop/dermal-filler-products.jpg",
     alt: "Restylane and Juvéderm dermal filler product boxes",
     href: "https://buy.stripe.com/4gM8wP91DfeEdDp1I24Ja0d",
