@@ -15,7 +15,7 @@ export default function About() {
   const imgRef = useRef(null);
   const [y, setY] = useState(0);
   const [easterClickCount, setEasterClickCount] = useState(0);
-
+// comment
   useEffect(() => {
     if (easterClickCount >= 5) {
       setEasterClickCount(0);
