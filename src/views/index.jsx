@@ -11,7 +11,7 @@ import TestimonialShowcase from "../components/testimonial-showcase";
 import SocialMedia from "../components/social-media";
 import Link from "next/link";
 import MembershipBanner from "../components/membership-banner";
-import Shop from "./shop";
+
 
 const featureCards = [
   {
